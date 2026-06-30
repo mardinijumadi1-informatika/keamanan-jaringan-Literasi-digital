@@ -1,0 +1,233 @@
+
+<!doctype html>
+<html lang="id"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Maya Informatika</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-heading { font-family: 'Fraunces', serif; }
+    .tab-active { background: rgba(212, 160, 23, 0.25); border: 1px solid rgba(212, 160, 23, 0.6); color: #f5c842; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-slide-up { animation: slideUp 0.5s ease forwards; }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(13,94,79,0.25); }
+    .quiz-option { transition: all 0.2s; }
+    .quiz-option:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .quiz-option.correct { background: #059669 !important; color: white !important; transform: scale(1.02); }
+    .quiz-option.wrong { background: #dc2626 !important; color: white !important; }
+    .drag-item { cursor: grab; user-select: none; transition: transform 0.2s, box-shadow 0.2s; }
+    .drag-item:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .drag-item:active { cursor: grabbing; }
+    .drop-zone { min-height: 48px; transition: all 0.3s; }
+    .drop-zone.over { border-color: #d4a017; background: rgba(212,160,23,0.1); transform: scale(1.02); }
+    .pw-bar { height: 6px; border-radius: 3px; transition: width 0.4s ease, background 0.4s ease; }
+    .glow-border { box-shadow: 0 0 0 1px rgba(13,94,79,0.3), 0 0 20px rgba(13,94,79,0.08); }
+    .tab-btn { transition: color 0.2s, border-color 0.2s; border-bottom: none; }
+    .tab-btn:hover:not(.tab-active) { color: #d4a017; background: rgba(212,160,23,0.1); }
+    .sim-card { transition: border-color 0.3s; }
+    .sim-card:hover { border-color: rgba(212,160,23,0.4); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full" style="background: rgb(10, 31, 26);">
+  <header class="w-full bg-gradient-to-b from-[#081a15] to-[#0a1f1a]/80 backdrop-blur-md border-b border-emerald-800/40 sticky top-0 z-20">
+   <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-600/20"></div>
+     <h1 data-template-id="site-title" class="canva-text font-heading text-white text-xl" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 24px;">Lab Maya</h1>
+    </div>
+    <nav class="flex overflow-x-auto gap-2">
+     <button class="tab-btn tab-active px-4 py-2 text-xs font-medium whitespace-nowrap rounded-full flex items-center gap-1.5 border transition" data-tab="teori"><i data-lucide="home" style="width:16px;height:16px;"></i>Home</button> <button class="tab-btn px-4 py-2 text-xs font-medium text-emerald-300/70 whitespace-nowrap rounded-full flex items-center gap-1.5 border border-transparent transition" data-tab="prosedur"><i data-lucide="book-open" style="width:16px;height:16px;"></i>Teori</button> <button class="tab-btn px-4 py-2 text-xs font-medium text-emerald-300/70 whitespace-nowrap rounded-full flex items-center gap-1.5 border border-transparent transition" data-tab="simulasi"><i data-lucide="zap" style="width:16px;height:16px;"></i>Simulasi</button> <button class="tab-btn px-4 py-2 text-xs font-medium text-emerald-300/70 whitespace-nowrap rounded-full flex items-center gap-1.5 border border-transparent transition" data-tab="lkpd"><i data-lucide="clipboard-list" style="width:16px;height:16px;"></i>Evaluasi</button> <button class="tab-btn px-4 py-2 text-xs font-medium text-emerald-300/70 whitespace-nowrap rounded-full flex items-center gap-1.5 border border-transparent transition" data-tab="pengembang"><i data-lucide="user" style="width:16px;height:16px;"></i>Pengembang</button>
+    </nav>
+   </div>
+  </header>
+  <div class="w-full bg-[#0f2922]/60 border-b border-emerald-800/30 px-4 py-4">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="page-subtitle" class="canva-text" style="color: rgb(245, 200, 66); font-weight: 400; font-style: normal; font-size: 18px;">Keamanan Jaringan (Literasi Digital)</h2>
+    <p data-template-id="page-subtitle-sub" class="canva-text" style="color: rgb(212, 160, 23); font-weight: 400; font-style: normal; font-size: 14px;">Informatika Kelas X Fase E</p>
+   </div>
+  </div>
+  <main class="w-full max-w-5xl mx-auto px-4 py-10">
+   <!-- TEORI -->
+   <section id="panel-teori" class="panel active">
+    <h2 data-template-id="teori-title" class="canva-text font-heading mb-8" style="color: rgb(241, 245, 249); font-weight: 700; font-style: normal; font-size: 24px;">Materi Teori</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+     <div data-template-id="card-literasi" class="canva-card rounded-2xl overflow-hidden shadow-lg card-hover glow-border" style="background: rgb(19, 47, 42);">
+      <div class="p-6">
+       <h3 data-template-id="literasi-heading" class="canva-text font-bold text-lg mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Literasi Digital</h3>
+       <p data-template-id="literasi-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Kemampuan mengakses, memahami, menganalisis, dan memanfaatkan teknologi informasi secara bijak dan bertanggung jawab dalam kehidupan sehari-hari.</p>
+      </div>
+     </div>
+     <div data-template-id="card-keamanan" class="canva-card rounded-2xl overflow-hidden shadow-lg card-hover glow-border" style="background: rgb(19, 47, 42);">
+      <div class="p-6">
+       <h3 data-template-id="keamanan-heading" class="canva-text font-bold text-lg mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Keamanan Jaringan</h3>
+       <p data-template-id="keamanan-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Perlindungan sistem jaringan komputer dari ancaman seperti malware, phishing, dan serangan siber melalui penerapan firewall, enkripsi, dan protokol keamanan.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROSEDUR -->
+   <section id="panel-prosedur" class="panel">
+    <h2 data-template-id="prosedur-title" class="canva-text font-heading mb-8" style="color: rgb(241, 245, 249); font-weight: 700; font-style: normal; font-size: 24px;">Prosedur Praktikum</h2>
+    <ol class="space-y-5 relative before:absolute before:left-4 before:top-8 before:bottom-4 before:w-0.5 before:bg-emerald-800">
+     <li class="flex gap-4 items-start relative"><span class="relative z-10 flex-shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-amber-600/30">1</span><p data-template-id="prosedur-step1" class="canva-text pt-1.5" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Baca dan pahami materi teori tentang literasi digital dan keamanan jaringan pada tab Teori.</p></li>
+     <li class="flex gap-4 items-start relative"><span class="relative z-10 flex-shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-amber-600/30">2</span><p data-template-id="prosedur-step2" class="canva-text pt-1.5" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Lakukan simulasi pada tab Simulasi: uji password, enkripsi pesan, dan atur firewall.</p></li>
+     <li class="flex gap-4 items-start relative"><span class="relative z-10 flex-shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-amber-600/30">3</span><p data-template-id="prosedur-step3" class="canva-text pt-1.5" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Kerjakan soal-soal pada tab LKPD untuk mengukur pemahaman Anda.</p></li>
+     <li class="flex gap-4 items-start relative"><span class="relative z-10 flex-shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-amber-600/30">4</span><p data-template-id="prosedur-step4" class="canva-text pt-1.5" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Catat hasil skor dan refleksikan pembelajaran yang telah dilakukan.</p></li>
+    </ol>
+   </section><!-- SIMULASI -->
+   <section id="panel-simulasi" class="panel">
+    <h2 data-template-id="simulasi-title" class="canva-text font-heading mb-4" style="color: rgb(241, 245, 249); font-weight: 700; font-style: normal; font-size: 24px;">Simulasi Interaktif</h2>
+    <p data-template-id="simulasi-desc" class="canva-text mb-8" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Coba berbagai simulasi keamanan jaringan di bawah ini untuk memahami konsep secara langsung.</p>
+    <div class="sim-card bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 mb-6 glow-border">
+     <h3 data-template-id="sim-pw-title" class="canva-text font-bold mb-4" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">🔑 Uji Kekuatan Password</h3><input id="pw-input" type="text" placeholder="Ketik password untuk diuji..." class="w-full px-4 py-3 rounded-xl bg-[#0a1f1a]/80 border border-emerald-700 text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+     <div class="mt-3">
+      <div class="w-full bg-emerald-900 rounded-full overflow-hidden">
+       <div id="pw-bar" class="pw-bar bg-red-500" style="width:0%"></div>
+      </div>
+      <p id="pw-result" class="mt-2 text-sm font-medium"></p>
+     </div>
+    </div>
+    <div class="sim-card bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 mb-6 glow-border">
+     <h3 data-template-id="sim-encrypt-title" class="canva-text font-bold mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">🔐 Simulasi Enkripsi Caesar Cipher</h3>
+     <p data-template-id="sim-encrypt-desc" class="canva-text text-sm mb-4" style="color: rgb(127, 170, 154); font-weight: 400; font-style: normal; font-size: 16px;">Ketik pesan dan pilih nilai pergeseran. Lihat bagaimana enkripsi Caesar mengubah teks Anda menjadi kode rahasia!</p><input id="encrypt-input" type="text" placeholder="Ketik pesan..." class="w-full px-4 py-3 rounded-xl bg-[#0a1f1a]/80 border border-emerald-700 text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition mb-3">
+     <div class="flex items-center gap-3 mb-4">
+      <label class="text-emerald-300/70 text-sm" for="shift-val">Geser (1-25):</label> <input id="shift-val" type="number" min="1" max="25" value="3" class="w-20 px-3 py-2 rounded-lg bg-[#0a1f1a]/80 border border-emerald-700 text-white text-sm focus:outline-none focus:border-amber-500 transition">
+     </div>
+     <div id="encrypt-result" class="p-4 rounded-xl bg-[#0a1f1a]/80 border border-emerald-700 text-amber-400 font-mono text-sm min-h-[44px] flex items-center"></div>
+    </div>
+    <div class="sim-card bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 mb-6 glow-border">
+     <h3 data-template-id="sim-firewall-title" class="canva-text font-bold mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">🛡️ Simulasi Aturan Firewall</h3>
+     <p data-template-id="sim-firewall-desc" class="canva-text text-sm mb-5" style="color: rgb(127, 170, 154); font-weight: 400; font-style: normal; font-size: 16px;">Seret lalu lintas jaringan ke zona yang benar: izinkan traffic yang aman dan blokir yang berbahaya!</p>
+     <div class="grid md:grid-cols-3 gap-4">
+      <div>
+       <p class="text-emerald-300/70 text-xs mb-2 font-semibold uppercase tracking-wider">Lalu Lintas</p>
+       <div id="traffic-source" class="space-y-2"></div>
+      </div>
+      <div>
+       <p class="text-green-400 text-xs mb-2 font-semibold uppercase tracking-wider">✓ Izinkan</p>
+       <div id="allow-zone" class="drop-zone border-2 border-dashed border-green-700/60 rounded-xl p-3 space-y-2 min-h-[120px]"></div>
+      </div>
+      <div>
+       <p class="text-red-400 text-xs mb-2 font-semibold uppercase tracking-wider">✗ Blokir</p>
+       <div id="block-zone" class="drop-zone border-2 border-dashed border-red-700/60 rounded-xl p-3 space-y-2 min-h-[120px]"></div>
+      </div>
+     </div><button id="fw-check-btn" class="mt-5 px-5 py-2.5 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-amber-700/20 transition">Periksa Jawaban</button>
+     <div id="fw-result" class="mt-3 text-sm font-medium hidden p-3 rounded-xl"></div>
+    </div>
+    <div class="sim-card bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 mb-6 glow-border">
+     <h3 data-template-id="sim-soceng-title" class="canva-text font-bold mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">🎭 Social Engineering Detector</h3>
+     <p data-template-id="sim-soceng-desc" class="canva-text text-sm mb-5" style="color: rgb(127, 170, 154); font-weight: 400; font-style: normal; font-size: 16px;">Uji kemampuanmu mendeteksi trik social engineering. Apakah skenario ini legit atau mencurigakan?</p>
+     <div id="soceng-scenario" class="bg-[#0a1f1a]/80 rounded-xl p-5 mb-4 border border-emerald-700/50">
+      <p id="soceng-text" class="text-emerald-100 mb-4 italic leading-relaxed"></p>
+      <div class="flex gap-3">
+       <button class="soceng-choice flex-1 px-4 py-2.5 rounded-xl bg-green-900/60 hover:bg-green-800 text-green-200 text-sm font-medium transition" data-answer="benar">✓ Legit</button> <button class="soceng-choice flex-1 px-4 py-2.5 rounded-xl bg-red-900/60 hover:bg-red-800 text-red-200 text-sm font-medium transition" data-answer="bohong">✗ Curiga!</button>
+      </div>
+     </div>
+     <div id="soceng-feedback" class="text-sm p-3 rounded-xl hidden"></div><button id="soceng-next-btn" class="w-full mt-3 px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-medium hidden transition">Skenario Berikutnya →</button>
+    </div>
+    <div class="sim-card bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 glow-border">
+     <h3 data-template-id="sim-ipvalidator-title" class="canva-text font-bold mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">🔍 IP Address Validator</h3>
+     <p data-template-id="sim-ipvalidator-desc" class="canva-text text-sm mb-5" style="color: rgb(127, 170, 154); font-weight: 400; font-style: normal; font-size: 16px;">Validasi format alamat IP dan ketahui jenis IP (Private/Public/Loopback). Masukkan IP untuk dianalisis!</p>
+     <div class="space-y-3">
+      <input id="ip-input" type="text" placeholder="Contoh: 192.168.1.1 atau 300.1.1.1" class="w-full px-4 py-3 rounded-xl bg-[#0a1f1a]/80 border border-emerald-700 text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition"> <button id="validate-ip-btn" class="w-full px-4 py-2.5 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-amber-700/20 transition">Validasi</button>
+      <div id="ip-result" class="hidden p-4 rounded-xl text-sm">
+       <p id="ip-status" class="font-bold mb-2"></p>
+       <div id="ip-details" class="space-y-1 text-xs font-mono"></div>
+      </div>
+     </div>
+    </div>
+   </section><!-- LKPD -->
+   <section id="panel-lkpd" class="panel">
+    <h2 data-template-id="lkpd-title" class="canva-text font-heading mb-4" style="color: rgb(241, 245, 249); font-weight: 700; font-style: normal; font-size: 24px;">Lembar Kerja Peserta Didik</h2>
+    <p data-template-id="lkpd-desc" class="canva-text mb-8" style="color: rgb(167, 196, 184); font-weight: 400; font-style: normal; font-size: 16px;">Jawab pertanyaan berikut untuk menguji pemahaman Anda tentang literasi digital dan keamanan jaringan.</p>
+    <div id="quiz-container" class="space-y-6"></div>
+    <div id="quiz-result" class="mt-8 hidden bg-gradient-to-br from-emerald-900/50 to-[#132f2a] rounded-2xl p-8 text-center border border-amber-500/30">
+     <p class="text-3xl font-bold text-amber-400" id="quiz-score"></p>
+    </div>
+   </section><!-- PENGEMBANG -->
+   <section id="panel-pengembang" class="panel">
+    <h2 data-template-id="pengembang-title" class="canva-text font-heading mb-8" style="color: rgb(241, 245, 249); font-weight: 700; font-style: normal; font-size: 24px;">Pengembang</h2>
+    <div class="flex flex-col items-center text-center">
+     <div class="relative">
+      <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-amber-500 rounded-full blur-sm opacity-60"></div><img data-template-id="pengembang-avatar" class="canva-image relative w-32 h-32 rounded-full object-cover shadow-xl" loading="lazy" src="assets/img/dini.png" alt="Mardini, S. Kom, M. Pd - Guru Informatika SMAN 1 TARAKAN">
+     </div>
+     <h3 data-template-id="pengembang-name" class="canva-text font-bold text-xl mt-5" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 22px;">Mardini, S. Kom, M. Pd</h3>
+     <p data-template-id="pengembang-role" class="canva-text text-sm mt-1" style="color: rgb(245, 200, 66); font-weight: 400; font-style: normal; font-size: 16px;">Guru Informatika SMAN 1 TARAKAN</p>
+     <p data-template-id="pengembang-bio" class="canva-text mt-4 max-w-md leading-relaxed" style="color: rgb(127, 170, 154); font-weight: 400; font-style: normal; font-size: 16px;">Pengembangkan media pembelajaran interaktif untuk mendukung kegiatan praktikum pada materi Literasi Digital dan Keamanan Jaringan.</p>
+    </div>
+   </section>
+  </main>
+  <footer data-template-id="footer-section" class="canva-footer w-full py-6 text-center border-t border-emerald-900/50" style="background: rgb(8, 26, 21);">
+   <p data-template-id="footer-text" class="canva-text text-xs" style="color: rgb(74, 122, 106); font-weight: 400; font-style: normal; font-size: 16px;">© 2026 Lab Maya Informatika — MPI MODULAR</p>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    const AudioHelper={ctx:new(window.AudioContext||window.webkitAudioContext)(),play:function(f,d,t='sine',v=0.3){try{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.connect(g);g.connect(this.ctx.destination);o.type=t;o.frequency.setValueAtTime(f,this.ctx.currentTime);g.gain.setValueAtTime(v,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.ctx.currentTime+d);o.start(this.ctx.currentTime);o.stop(this.ctx.currentTime+d)}catch(e){}},tabSwitch:function(){this.play(523,0.1,'sine',0.2);setTimeout(()=>this.play(659,0.1,'sine',0.2),50)},click:function(){this.play(800,0.05,'sine',0.15)},correct:function(){this.play(523,0.15,'sine',0.25);setTimeout(()=>this.play(659,0.15,'sine',0.25),100);setTimeout(()=>this.play(784,0.2,'sine',0.25),200)},wrong:function(){this.play(300,0.15,'sine',0.2);setTimeout(()=>this.play(250,0.15,'sine',0.2),100)},success:function(){this.play(659,0.1,'sine',0.2);setTimeout(()=>this.play(784,0.1,'sine',0.2),80);setTimeout(()=>this.play(1047,0.3,'sine',0.25),160)}};
+
+    const tabs=document.querySelectorAll('.tab-btn');const panels=document.querySelectorAll('.panel');
+    tabs.forEach(btn=>{btn.addEventListener('click',()=>{AudioHelper.tabSwitch();tabs.forEach(t=>{t.classList.remove('tab-active');t.classList.add('text-emerald-300/70');t.style.background='';t.style.borderColor='';});btn.classList.add('tab-active');btn.classList.remove('text-emerald-300/70');panels.forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+btn.dataset.tab).classList.add('active');});});
+
+    // Password strength
+    const pwInput=document.getElementById('pw-input'),pwResult=document.getElementById('pw-result'),pwBar=document.getElementById('pw-bar');
+    pwInput.addEventListener('input',()=>{const v=pwInput.value;let score=0;if(v.length>=8)score++;if(v.length>=12)score++;if(/[A-Z]/.test(v))score++;if(/[0-9]/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;const labels=['Sangat Lemah','Lemah','Sedang','Kuat','Sangat Kuat'];const colors=['#dc2626','#f97316','#eab308','#22c55e','#06b6d4'];const widths=['20%','40%','60%','80%','100%'];const i=Math.min(score,4);if(v){pwResult.textContent=`Kekuatan: ${labels[i]}`;pwResult.style.color=colors[i];pwBar.style.width=widths[i];pwBar.style.background=colors[i];if(i>=3)AudioHelper.correct();else if(i>=1)AudioHelper.click();}else{pwResult.textContent='';pwBar.style.width='0%';}});
+
+    // Caesar Cipher
+    const encInput=document.getElementById('encrypt-input'),shiftVal=document.getElementById('shift-val'),encResult=document.getElementById('encrypt-result');
+    function caesarCipher(text,shift){return text.split('').map(ch=>{if(/[a-z]/.test(ch))return String.fromCharCode(((ch.charCodeAt(0)-97+shift)%26)+97);if(/[A-Z]/.test(ch))return String.fromCharCode(((ch.charCodeAt(0)-65+shift)%26)+65);return ch;}).join('');}
+    function updateCipher(){const t=encInput.value;encResult.textContent=t?caesarCipher(t,parseInt(shiftVal.value)||3):'';}
+    encInput.addEventListener('input',updateCipher);shiftVal.addEventListener('input',updateCipher);
+
+    // Firewall
+    const trafficItems=[{id:'fw-http',label:'HTTP (Port 80)',correct:'allow'},{id:'fw-ssh',label:'SSH (Port 22)',correct:'allow'},{id:'fw-telnet',label:'Telnet (Port 23)',correct:'block'},{id:'fw-spam',label:'Spam Email',correct:'block'},{id:'fw-https',label:'HTTPS (Port 443)',correct:'allow'},{id:'fw-malware',label:'Malware Traffic',correct:'block'}];
+    const trafficSource=document.getElementById('traffic-source');
+    trafficItems.forEach(item=>{const el=document.createElement('div');el.className='drag-item px-3 py-2.5 bg-emerald-800 rounded-lg text-emerald-100 text-xs font-medium';el.draggable=true;el.id=item.id;el.textContent=item.label;el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',item.id));trafficSource.appendChild(el);});
+    ['allow-zone','block-zone'].forEach(zoneId=>{const zone=document.getElementById(zoneId);zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over');});zone.addEventListener('dragleave',()=>zone.classList.remove('over'));zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const el=document.getElementById(id);if(el)zone.appendChild(el);});});
+    document.getElementById('fw-check-btn').addEventListener('click',()=>{AudioHelper.click();const allowZone=document.getElementById('allow-zone'),blockZone=document.getElementById('block-zone');let correct=0;trafficItems.forEach(item=>{const el=document.getElementById(item.id);if(!el)return;const inA=allowZone.contains(el),inB=blockZone.contains(el);if((item.correct==='allow'&&inA)||(item.correct==='block'&&inB)){correct++;el.className='drag-item px-3 py-2.5 bg-green-800 rounded-lg text-white text-xs font-medium';}else if(inA||inB){el.className='drag-item px-3 py-2.5 bg-red-800 rounded-lg text-white text-xs font-medium';}});const res=document.getElementById('fw-result');res.classList.remove('hidden');res.textContent=`Skor: ${correct}/${trafficItems.length} aturan benar!`;res.className=correct===trafficItems.length?'mt-3 p-3 rounded-xl text-sm font-medium bg-green-900/80 text-green-200':'mt-3 p-3 rounded-xl text-sm font-medium bg-yellow-900/80 text-yellow-200';if(correct===trafficItems.length)AudioHelper.success();else AudioHelper.wrong();});
+
+    // Social Engineering
+    const socengScenarios=[{text:'Email dari "admin@paypal.com": "Akun Anda akan ditutup! Klik link ini untuk verifikasi."',answer:'bohong',reason:'Phishing - PayPal tidak minta verifikasi via link di email'},{text:'Telepon dari IT Support: "Kami perlu password Anda untuk update sistem."',answer:'bohong',reason:'Social Engineering - IT tidak pernah minta password via telepon'},{text:'Pihak kantor berbicara langsung: "Mari saya lihat email Anda untuk diagnosa."',answer:'bohong',reason:'Pretexting - Tetap hati-hati bahkan dengan rekan kantor'},{text:'Pesan WhatsApp dari teman: "Aku lagi dimana nih? Bantuin transfer pls"',answer:'bohong',reason:'Account takeover - Minta konfirmasi langsung ke teman via telepon!'},{text:'Website resmi bank dengan URL: https://bank-anda.co.id (bukan .com)',answer:'bohong',reason:'Domain spoofing - Perhatikan URL dengan cermat!'}];
+    let socengIndex=0;
+    function showSocengScenario(){document.getElementById('soceng-text').textContent=socengScenarios[socengIndex].text;document.getElementById('soceng-feedback').classList.add('hidden');document.getElementById('soceng-next-btn').classList.add('hidden');document.querySelectorAll('.soceng-choice').forEach(b=>b.disabled=false);}
+    showSocengScenario();
+    document.querySelectorAll('.soceng-choice').forEach(btn=>{btn.addEventListener('click',()=>{const s=socengScenarios[socengIndex];const ok=btn.dataset.answer===s.answer;const fb=document.getElementById('soceng-feedback');fb.className=ok?'text-sm p-3 rounded-xl bg-green-900/80 text-green-200 font-medium':'text-sm p-3 rounded-xl bg-red-900/80 text-red-200 font-medium';fb.innerHTML=`${ok?'✓ Benar!':'✗ Salah!'} ${s.reason}`;fb.classList.remove('hidden');document.querySelectorAll('.soceng-choice').forEach(b=>b.disabled=true);if(ok)AudioHelper.correct();else AudioHelper.wrong();if(socengIndex<socengScenarios.length-1)document.getElementById('soceng-next-btn').classList.remove('hidden');});});
+    document.getElementById('soceng-next-btn').addEventListener('click',()=>{socengIndex++;if(socengIndex<socengScenarios.length)showSocengScenario();else document.getElementById('soceng-scenario').innerHTML='<p class="text-center text-amber-400 font-bold text-lg py-4">🎉 Selesai!</p>';});
+
+    // IP Validator
+    document.getElementById('validate-ip-btn').addEventListener('click',()=>{AudioHelper.click();const ip=document.getElementById('ip-input').value.trim();const result=document.getElementById('ip-result');const status=document.getElementById('ip-status');const details=document.getElementById('ip-details');if(!ip){result.classList.add('hidden');return;}const parts=ip.split('.');const valid=parts.length===4&&parts.every(p=>{const n=parseInt(p,10);return!isNaN(n)&&n>=0&&n<=255&&String(n)===p;});result.classList.remove('hidden');let type='Tidak Valid';if(valid){const f=parseInt(parts[0],10);if(f===127)type='Loopback (Localhost)';else if(f===192&&parts[1]==='168')type='Private (LAN)';else if(f===10)type='Private (LAN)';else if(f===172&&parseInt(parts[1],10)>=16&&parseInt(parts[1],10)<=31)type='Private (LAN)';else type='Public (Internet)';}status.textContent=valid?`✓ Valid - ${type}`:'✗ Tidak Valid';status.className=valid?'font-bold text-green-400':'font-bold text-red-400';details.innerHTML=parts.map((p,i)=>`<div>Octet ${i+1}: ${p} ${parseInt(p,10)>=0&&parseInt(p,10)<=255?'✓':'❌'}</div>`).join('');result.className=valid?'p-4 rounded-xl text-sm bg-green-900/80 text-green-200':'p-4 rounded-xl text-sm bg-red-900/80 text-red-200';if(valid)AudioHelper.success();else AudioHelper.wrong();});
+
+    // Quiz
+    const quizData=[{type:'trueFalse',q:'Soal Benar/Salah',statements:[{text:'Literasi digital hanya berarti bisa menggunakan komputer',ans:false},{text:'Password yang kuat harus memiliki kombinasi huruf, angka, dan simbol',ans:true},{text:'Firewall berfungsi untuk melindungi jaringan dari akses tidak sah',ans:true},{text:'Kita boleh membagikan password kepada teman terpercaya',ans:false},{text:'Phishing adalah cara mencuri informasi pribadi melalui email palsu',ans:true}]},{type:'guessterm',q:'Tebak Istilah Keamanan (Progressive Clues)',terms:[{ans:'Malware',clues:['Adalah program atau kode berbahaya','Dapat merusak atau mencuri data dari komputer','Contohnya: virus, worm, trojans, ransomware']},{ans:'Phishing',clues:['Adalah teknik social engineering','Menggunakan email atau pesan palsu untuk tipu korban','Tujuannya mencuri password atau info pribadi']},{ans:'Firewall',clues:['Adalah sistem keamanan jaringan','Berfungsi untuk memantau dan mengontrol traffic','Memblokir koneksi yang mencurigakan atau tidak sah']},{ans:'Enkripsi',clues:['Adalah proses mengamankan data','Mengubah data menjadi kode yang tidak bisa dibaca','Contoh: password hashing, SSL/TLS']}]},{type:'fillBlank',q:'Isi Kekosongan dengan Jawaban yang Tepat',blanks:[{text:'Literasi digital adalah kemampuan menggunakan teknologi secara _____ dan bertanggung jawab.',ans:'bijak'},{text:'Protokol _____ lebih aman dibanding HTTP karena data dienkripsi.',ans:'HTTPS'},{text:'Jangan pernah membuka email dari pengirim yang tidak dikenal, terutama jika diminta klik link mencurigakan. Ini adalah serangan _____',ans:'phishing'}]},{type:'sorting',q:'Urutkan Langkah Membuat Password Kuat',items:[{text:'Jangan gunakan informasi pribadi (nama, tanggal lahir)',order:1},{text:'Gunakan minimal 8-12 karakter',order:2},{text:'Campurkan huruf besar, kecil, angka, dan simbol',order:3},{text:'Ganti password secara berkala',order:4}]}];
+    const quizContainer=document.getElementById('quiz-container');let correctCount=0;let totalAnswered=0;
+
+    function renderQuiz(){quizContainer.innerHTML='';quizData.forEach((q,idx)=>{const div=document.createElement('div');div.className='bg-[#132f2a]/80 rounded-2xl p-6 border border-emerald-700/50 glow-border';if(q.type==='trueFalse'){div.innerHTML=`<p class="text-white font-bold mb-5">${idx+1}. ${q.q}</p>${q.statements.map((s,si)=>`<div class="mb-4 p-4 bg-[#0a1f1a]/80 rounded-xl border border-emerald-800"><p class="text-emerald-100 text-sm mb-3">${s.text}</p><div class="flex gap-2"><button class="flex-1 px-3 py-2.5 rounded-lg bg-green-900/60 hover:bg-green-800 text-green-200 text-xs font-medium transition true-false-btn" data-idx="${idx}" data-si="${si}" data-ans="true">✓ Benar</button><button class="flex-1 px-3 py-2.5 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 text-xs font-medium transition true-false-btn" data-idx="${idx}" data-si="${si}" data-ans="false">✗ Salah</button></div><div id="tf-feedback-${idx}-${si}" class="mt-2 text-xs hidden p-2 rounded-lg"></div></div>`).join('')}`;div.querySelectorAll('.true-false-btn').forEach(btn=>{btn.addEventListener('click',()=>checkTrueFalse(btn,idx,+btn.dataset.si,btn.dataset.ans==='true',q.statements));});}else if(q.type==='guessterm'){div.innerHTML=`<p class="text-white font-bold mb-5">${idx+1}. ${q.q}</p><div class="space-y-4">${q.terms.map((term,ti)=>`<div class="bg-[#0a1f1a]/80 rounded-xl p-5 border border-emerald-800"><div class="flex justify-between items-center mb-3"><p class="text-amber-400 text-sm font-semibold">Istilah #${ti+1}</p><span id="hint-count-${idx}-${ti}" class="text-xs text-emerald-400/60">0/3 petunjuk</span></div><div id="hints-${idx}-${ti}" class="space-y-2 mb-4 min-h-[60px]"><p class="text-emerald-300/60 text-sm italic">Klik tombol di bawah untuk membuka petunjuk...</p></div><div class="flex gap-2 mb-4"><button class="flex-1 px-3 py-2 bg-amber-700 hover:bg-amber-600 text-white text-xs font-medium rounded-lg transition reveal-hint-btn" data-idx="${idx}" data-ti="${ti}">+ Petunjuk</button><input type="text" placeholder="Ketik jawabanmu..." class="flex-1 px-3 py-2 bg-[#0a1f1a] border border-emerald-700 text-white text-xs rounded-lg focus:outline-none focus:border-amber-500 transition guess-input" data-idx="${idx}" data-ti="${ti}" data-ans="${term.ans}"></div><div id="guess-feedback-${idx}-${ti}" class="text-xs hidden p-2 rounded-lg"></div></div>`).join('')}</div><button class="mt-4 w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white rounded-xl font-medium transition check-guess-btn" data-idx="${idx}">Selesai Tebak-tebakan</button><div id="guess-result-${idx}" class="mt-3 text-sm font-medium hidden p-3 rounded-xl"></div>`;div.querySelectorAll('.reveal-hint-btn').forEach(btn=>{btn.addEventListener('click',()=>revealHint(btn,idx,+btn.dataset.ti,q.terms));});div.querySelectorAll('.guess-input').forEach(input=>{input.addEventListener('keypress',e=>{if(e.key==='Enter')checkGuess(input,idx,+input.dataset.ti,input.dataset.ans);});});div.querySelector('.check-guess-btn').addEventListener('click',()=>checkAllGuesses(idx,q.terms));}else if(q.type==='fillBlank'){div.innerHTML=`<p class="text-white font-bold mb-5">${idx+1}. ${q.q}</p>${q.blanks.map((b,bi)=>`<div class="mb-4 p-4 bg-[#0a1f1a]/80 rounded-xl border border-emerald-800"><p class="text-emerald-100 text-sm mb-3">${b.text}</p><input type="text" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-lg bg-[#0a1f1a] border border-emerald-700 text-white text-sm focus:outline-none focus:border-amber-500 transition blank-input" data-idx="${idx}" data-bi="${bi}" data-ans="${b.ans}"><div id="blank-feedback-${idx}-${bi}" class="mt-2 text-xs hidden p-2 rounded-lg"></div></div>`).join('')}<button class="mt-4 w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white rounded-xl font-medium transition check-blanks-btn" data-idx="${idx}">Periksa Jawaban</button>`;div.querySelector('.check-blanks-btn').addEventListener('click',()=>checkBlanks(idx,q.blanks));}else if(q.type==='sorting'){div.innerHTML=`<p class="text-white font-bold mb-5">${idx+1}. ${q.q}</p><div class="mb-4 p-4 bg-[#0a1f1a]/80 rounded-xl border border-emerald-800"><p class="text-amber-400 text-xs font-semibold mb-3 uppercase tracking-wider">Seret untuk mengurutkan</p><div id="sortable-${idx}" class="space-y-2">${q.items.map(item=>`<div class="drag-item px-4 py-3 bg-emerald-800 rounded-xl text-white text-sm cursor-move" draggable="true" data-order="${item.order}">${item.text}</div>`).join('')}</div></div><button class="w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white rounded-xl font-medium transition check-sort-btn" data-idx="${idx}">Periksa Urutan</button><div id="sort-result-${idx}" class="mt-3 text-sm font-medium hidden p-3 rounded-xl"></div>`;setupSortable(idx,q.items.length);div.querySelector('.check-sort-btn').addEventListener('click',()=>checkSort(idx,q.items.length));}quizContainer.appendChild(div);});}
+
+    function revealHint(btn,idx,ti,terms){const hc=document.getElementById(`hints-${idx}-${ti}`);const counter=document.getElementById(`hint-count-${idx}-${ti}`);const cc=parseInt(counter.textContent);if(cc<3){const hint=terms[ti].clues[cc];const el=document.createElement('div');el.className='text-emerald-200 text-sm p-2 bg-emerald-900/40 rounded border-l-2 border-amber-500';el.textContent=`💡 ${hint}`;if(hc.textContent.includes('Klik tombol'))hc.innerHTML='';hc.appendChild(el);counter.textContent=`${cc+1}/3 petunjuk`;if(cc+1===3){btn.textContent='✓ Semua Petunjuk';btn.disabled=true;btn.className='flex-1 px-3 py-2 bg-emerald-800 text-emerald-500 text-xs font-medium rounded-lg cursor-not-allowed';}AudioHelper.click();}}
+
+    function checkGuess(input,idx,ti,correctAns){const match=input.value.toLowerCase().trim()===correctAns.toLowerCase();const fb=document.getElementById(`guess-feedback-${idx}-${ti}`);fb.textContent=match?'✓ Benar! Jawaban tepat!':'✗ Belum tepat. Coba buka petunjuk lagi.';fb.className=match?'text-xs p-2 rounded-lg bg-green-900/80 text-green-200 font-medium':'text-xs p-2 rounded-lg bg-yellow-900/80 text-yellow-200 font-medium';fb.classList.remove('hidden');input.disabled=true;if(match){AudioHelper.correct();const hintBtn=document.querySelector(`[data-idx="${idx}"][data-ti="${ti}"].reveal-hint-btn`);if(hintBtn)hintBtn.disabled=true;}else AudioHelper.wrong();}
+
+    function checkAllGuesses(idx,terms){AudioHelper.click();let correct=0;terms.forEach((term,ti)=>{const input=document.querySelector(`[data-idx="${idx}"][data-ti="${ti}"].guess-input`);if(input.value.toLowerCase().trim()===term.ans.toLowerCase())correct++;});const result=document.getElementById(`guess-result-${idx}`);let msg,bg;if(correct===terms.length){msg='🌟 Sempurna! Semua istilah tepat!';bg='mt-3 p-3 rounded-xl text-sm font-medium bg-green-900/80 text-green-200';}else if(correct>=terms.length*0.6){msg='✓ Bagus! Terus belajar!';bg='mt-3 p-3 rounded-xl text-sm font-medium bg-blue-900/80 text-blue-200';}else{msg='⚠️ Perlu latihan lagi!';bg='mt-3 p-3 rounded-xl text-sm font-medium bg-yellow-900/80 text-yellow-200';}result.textContent=`${msg} Skor: ${correct}/${terms.length}`;result.className=bg;result.classList.remove('hidden');if(correct===terms.length){AudioHelper.success();correctCount++;}else AudioHelper.wrong();totalAnswered++;if(totalAnswered===quizData.length)showQuizResult();}
+
+    function checkTrueFalse(btn,idx,si,answer,statements){const correct=answer===statements[si].ans;const fb=document.getElementById(`tf-feedback-${idx}-${si}`);fb.textContent=correct?'✓ Benar! Pemahaman bagus!':'✗ Salah. Coba pahami lagi.';fb.className=correct?'mt-2 p-2 rounded-lg bg-green-900/80 text-green-200 text-xs':'mt-2 p-2 rounded-lg bg-red-900/80 text-red-200 text-xs';fb.classList.remove('hidden');btn.parentElement.querySelectorAll('.true-false-btn').forEach(b=>b.disabled=true);if(correct){AudioHelper.correct();correctCount++;}else AudioHelper.wrong();totalAnswered++;if(totalAnswered===quizData.length)showQuizResult();}
+
+    function checkBlanks(idx,blanks){let correct=0;blanks.forEach((b,bi)=>{const input=document.querySelector(`[data-idx="${idx}"][data-bi="${bi}"]`);const fb=document.getElementById(`blank-feedback-${idx}-${bi}`);const match=input.value.toLowerCase().trim()===b.ans.toLowerCase();fb.textContent=match?'✓ Tepat!':'✗ Jawaban: '+b.ans;fb.className=match?'mt-2 p-2 rounded-lg bg-green-900/80 text-green-200 text-xs':'mt-2 p-2 rounded-lg bg-red-900/80 text-red-200 text-xs';fb.classList.remove('hidden');input.disabled=true;if(match){AudioHelper.correct();correct++;}else AudioHelper.wrong();});correctCount+=correct;totalAnswered++;if(totalAnswered===quizData.length)showQuizResult();}
+
+    function setupSortable(idx){const container=document.getElementById(`sortable-${idx}`);[...container.querySelectorAll('[draggable="true"]')].forEach(el=>{el.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.target.style.opacity='0.5';});el.addEventListener('dragend',e=>{e.target.style.opacity='1';});el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();const dragged=container.querySelector('[style*="opacity: 0.5"]')||container.querySelector('[style*="opacity:0.5"]');if(dragged&&dragged!==el){const all=[...container.querySelectorAll('[draggable="true"]')];const di=all.indexOf(dragged),oi=all.indexOf(el);if(di<oi)el.parentNode.insertBefore(dragged,el.nextSibling);else el.parentNode.insertBefore(dragged,el);}});});}
+
+    function checkSort(idx,count){const container=document.getElementById(`sortable-${idx}`);const items=[...container.querySelectorAll('[draggable="true"]')];let correct=0;items.forEach((el,i)=>{if(parseInt(el.dataset.order)===i+1)correct++;});const result=document.getElementById(`sort-result-${idx}`);result.textContent=correct===count?`🎯 Urutan sempurna! ${correct}/${count}`:`⚠️ Belum tepat. ${correct}/${count} benar.`;result.className=correct===count?'mt-3 p-3 rounded-xl text-sm font-medium bg-green-900/80 text-green-200':'mt-3 p-3 rounded-xl text-sm font-medium bg-yellow-900/80 text-yellow-200';result.classList.remove('hidden');if(correct===count){AudioHelper.success();correctCount++;}else AudioHelper.wrong();totalAnswered++;if(totalAnswered===quizData.length)showQuizResult();}
+
+    function showQuizResult(){const pct=Math.round((correctCount/totalAnswered)*100);let msg='';if(pct===100)msg='🎉 SEMPURNA!';else if(pct>=80)msg='🌟 Sangat Bagus!';else if(pct>=60)msg='✓ Bagus!';else msg='💪 Terus Belajar!';AudioHelper.success();document.getElementById('quiz-result').classList.remove('hidden');document.getElementById('quiz-score').innerHTML=`${msg}<br/><p style="font-size:18px;margin-top:10px;">${correctCount}/${totalAnswered} soal benar (${pct}%)</p>`;}
+
+    function resetQuiz(){correctCount=0;totalAnswered=0;document.getElementById('quiz-result').classList.add('hidden');renderQuiz();}
+    const resetBtn=document.createElement('button');resetBtn.className='mt-6 w-full px-4 py-3 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white rounded-xl font-medium shadow-lg shadow-amber-700/20 transition';resetBtn.textContent='↻ Ulangi Quiz';resetBtn.addEventListener('click',resetQuiz);quizContainer.parentElement.insertBefore(resetBtn,document.getElementById('quiz-result').nextSibling);
+    renderQuiz();
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a13949a41040527e',t:'MTc4Mjc4MTc4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
